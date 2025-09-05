@@ -959,13 +959,42 @@
       <div class="section-header"><h2>Contato</h2><p>Preencha o formulário que retorno em breve</p></div>
       <div class="contact-form">
         <button class="form-close" type="button" aria-label="Fechar formulário"><i class="fa-solid fa-xmark"></i></button>
-        <form id="contactForm">
-          <div class="form-group"><label for="name">Nome</label><input type="text" id="name" required></div>
-          <div class="form-group"><label for="email">E-mail</label><input type="email" id="email" required></div>
-          <div class="form-group"><label for="whatsapp">WhatsApp</label><input type="tel" id="whatsapp" required></div>
-          <div class="form-group"><label for="message">Descrição do Projeto</label><textarea id="message" required></textarea></div>
-          <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
-        </form>
+            <form id="contactForm"
+                action="https://formsubmit.co/carloseduardolimasilv4@gmail.com"
+                method="POST" accept-charset="UTF-8">
+
+            <div class="form-group">
+                <label for="name">Nome</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Descrição do Projeto</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <!-- Configurações do FormSubmit -->
+            <input type="hidden" name="_subject" value="Novo contato — limacarlos.com.br">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="box">
+            <input type="hidden" name="_autoresponse" value="Recebi sua mensagem e retorno em breve. — Carlos Lima">
+            <input type="hidden" name="_next" value="https://limacarlos.com.br/?enviado=1#contact">
+
+            <!-- Anti-spam (honeypot): deixa escondido -->
+            <input type="text" name="_honey" style="display:none">
+
+            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+            </form>
       </div>
     </div>
   </section>
@@ -1013,10 +1042,13 @@
     document.querySelectorAll('[data-open-contact]').forEach(btn=> btn.addEventListener('click', openContact));
     document.querySelector('.form-close').addEventListener('click', closeContact);
 
-    // Submit fake
-    document.getElementById('contactForm').addEventListener('submit',function(e){
-      e.preventDefault();alert('Obrigado pelo seu interesse! Retornarei em breve.');this.reset();
-    });
+    (function(){
+    const ok = new URLSearchParams(location.search).get('enviado');
+    if(ok){
+      // mostre um toast/aviso visual perto do formulário
+      console.log('Formulário enviado com sucesso!');
+    }
+    })();
 
     // Carrossel Planos — setas pulam 1 card no desktop
     (function(){
